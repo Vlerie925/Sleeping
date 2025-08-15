@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Art of Sleep — Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b132b;
+      --bg-2: #1c2541;
+      --panel: #111a39aa;
+      --text: #eef2f7;
+      --muted: #b7c2d0;
+      --accent: #e0b973;
+      --accent-2: #a67c00;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --radius-sm: 12px;
+    }
+
+    /* Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 10% 0%, #0f1a3a 0%, #0b132b 35%), linear-gradient(160deg, var(--bg) 0%, var(--bg-2) 70%);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+
+    .container { width: min(1200px, 92vw); margin-inline: auto; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(10,15,35,.75), rgba(10,15,35,.35));
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+    .brand em { color: var(--accent); font-style: normal; }
+    .nav a { color: var(--muted); margin-left: 22px; font-size: .95rem; }
+    .nav a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero { position: relative; padding: 96px 0 72px; }
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      background: linear-gradient( to bottom, rgba(6,10,28,.65), rgba(6,10,28,.85) ), url('https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      min-height: 56vh;
+      display: grid; place-items: end start;
+    }
+    .hero-content { padding: clamp(22px, 4vw, 40px); max-width: 720px; }
+    .eyebrow { color: var(--accent); letter-spacing: .35em; text-transform: uppercase; font-size: .78rem; }
+    h1 { margin: 8px 0 14px; font-weight: 800; line-height: 1.15; font-size: clamp(2rem, 5vw, 3.25rem); }
+    .lead { color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.15rem); max-width: 60ch; }
+    .actions { margin-top: 22px; display: flex; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(180deg, #203465, #1c2b55);
+      color: #fff; border: 1px solid rgba(255,255,255,.15);
+      padding: 12px 18px; border-radius: 999px; font-weight: 600;
+      box-shadow: 0 6px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .btn.secondary { background: transparent; border: 1px solid rgba(255,255,255,.18); color: var(--muted); }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(0,0,0,.45); }
+
+    /* Section */
+    section { padding: 56px 0; }
+    .section-title { font-size: clamp(1.35rem, 2.8vw, 2rem); margin: 0 0 18px; }
+    .section-desc { color: var(--muted); margin-bottom: 24px; }
+
+    /* About grid */
+    .about {
+      display: grid; gap: 24px; align-items: center;
+      grid-template-columns: 1.1fr .9fr;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(18,25,56,.65), rgba(16,23,50,.9));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-body { padding: clamp(18px, 3vw, 28px); }
+    .about p { margin: 0 0 12px; color: var(--muted); }
+    .about-visual { position: relative; overflow: hidden; }
+    .about-visual img { height: 100%; width: 100%; object-fit: cover; aspect-ratio: 4/3; filter: saturate(.95) contrast(1.02); }
+
+    /* Carousel */
+    .carousel { position: relative; overflow: hidden; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,.08); }
+    .carousel-track { display: flex; transition: transform 600ms cubic-bezier(.22,.61,.36,1); will-change: transform; }
+    .slide { min-width: 100%; position: relative; }
+    .slide img { width: 100%; height: clamp(320px, 55vh, 560px); object-fit: cover; display: block; }
+    .caption { position: absolute; left: 16px; bottom: 16px; background: rgba(9,14,30,.55); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(6px); padding: 10px 12px; border-radius: var(--radius-sm); color: var(--muted); font-size: .95rem; }
+
+    .ctrl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+    .ctrl button {
+      pointer-events: all; margin: 0 10px; height: 44px; width: 44px; border-radius: 999px;
+      display: grid; place-items: center; border: 1px solid rgba(255,255,255,.18);
+      background: rgba(15,22,46,.55);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+    .ctrl button:hover { background: rgba(15,22,46,.8); }
+
+    .dots { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 8px; padding: 6px 10px; background: rgba(9,14,30,.45); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(6px); border-radius: 999px; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: #9aa6c1; opacity: .55; border: none; }
+    .dot[aria-current="true"] { width: 22px; border-radius: 999px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); opacity: 1; }
+
+    /* Tips cards */
+    .tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .tip { padding: 18px; border-radius: var(--radius); border: 1px solid rgba(255,255,255,.08); background: linear-gradient(180deg, rgba(18,25,56,.55), rgba(16,23,50,.85)); }
+    .tip h3 { margin-top: 0; font-size: 1.05rem; }
+    .tip p { margin: 6px 0 0; color: var(--muted); }
+
+    /* Footer */
+    footer { padding: 36px 0 48px; color: var(--muted); text-align: center; border-top: 1px solid rgba(255,255,255,.06); background: linear-gradient(180deg, rgba(10,15,35,.25), rgba(10,15,35,0)); }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .about { grid-template-columns: 1fr; }
+      .tips { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .nav { padding: 10px 0; }
+      .nav a { margin-left: 14px; }
+      .hero { padding: 78px 0 54px; }
+      .actions { flex-wrap: wrap; }
+      .tips { grid-template-columns: 1fr; }
+      .caption { font-size: .9rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><em>Sleep</em> Portfolio</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#tips">Tips</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" aria-label="Intro">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-content">
+            <div class="eyebrow">Rest. Recover. Rise.</div>
+            <h1>The Art of Sleep</h1>
+            <p class="lead">A curated visual portfolio celebrating serene nights, slow mornings, and the rituals that bring profound rest.</p>
+            <div class="actions">
+              <a class="btn" href="#gallery" aria-label="View the sleep photo gallery">View Gallery →</a>
+              <a class="btn secondary" href="#tips" aria-label="Read healthy sleep tips">Sleep Better</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-label="About" class="container">
+      <div class="about">
+        <article class="card">
+          <div class="card-body">
+            <h2 class="section-title">Why Sleep Inspires</h2>
+            <p>Sleep is a quiet craft—shaped by light, sound, temperature, and ritual. This portfolio captures calming textures and night scenes that gently invite restoration.</p>
+            <p>From moonlit windows to soft linen folds, each frame explores how design choices can transform rest into an experience worth savoring.</p>
+          </div>
+        </article>
+        <figure class="about-visual card" aria-label="Cozy bedroom scene">
+          <img src="https://images.unsplash.com/photo-1531988042231-d39a9cc12a9a?auto=format&fit=crop&w=1400&q=80" alt="Softly lit cozy bedroom with linen bedding and warm lamps." />
+        </figure>
+      </div>
+    </section>
+
+    <!-- Gallery / Carousel -->
+    <section id="gallery" aria-label="Gallery">
+      <div class="container">
+        <h2 class="section-title">Serene Gallery</h2>
+        <p class="section-desc">Glide through tranquil moments. Use the arrows or dots—or just sit back and let it flow.</p>
+
+        <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Sleep themed photos">
+          <div class="carousel-track" id="carousel-track">
+            <div class="slide">
+              <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1600&q=80" alt="Alarm clock on a bed at dawn signaling a gentle morning." />
+              <figcaption class="caption">Gentle mornings</figcaption>
+            </div>
+            <div class="slide">
+              <img src="https://images.unsplash.com/photo-1495197359483-d092478c170a?auto=format&fit=crop&w=1600&q=80" alt="Warm tea by a window at night, calming pre-sleep ritual." />
+              <figcaption class="caption">Nightly rituals</figcaption>
+            </div>
+            <div class="slide">
+              <img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=1600&q=80" alt="Starry night sky evoking calm and stillness." />
+              <figcaption class="caption">Still skies</figcaption>
+            </div>
+            <div class="slide">
+              <img src="https://images.unsplash.com/photo-1532965137222-8582d06f8bd0?auto=format&fit=crop&w=1600&q=80" alt="Minimal bedroom with soft textures and neutral palette." />
+              <figcaption class="caption">Soft textures</figcaption>
+            </div>
+            <div class="slide">
+              <img src="https://images.unsplash.com/photo-1462899006636-339e08d1844e?auto=format&fit=crop&w=1600&q=80" alt="Moonlight through curtains casting peaceful shadows." />
+              <figcaption class="caption">Moonlit calm</figcaption>
+            </div>
+          </div>
+
+          <div class="ctrl" aria-hidden="false">
+            <button id="prev" aria-label="Previous slide" title="Previous">&#10094;</button>
+            <button id="next" aria-label="Next slide" title="Next">&#10095;</button>
+          </div>
+          <div class="dots" id="dots" aria-label="Slide navigation"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tips -->
+    <section id="tips" aria-label="Sleep tips">
+      <div class="container">
+        <h2 class="section-title">Sleep Better Tonight</h2>
+        <div class="tips">
+          <div class="tip">
+            <h3>Keep it cool</h3>
+            <p>Set your room to 17–19°C (63–66°F). Cooler air signals the body to wind down.</p>
+          </div>
+          <div class="tip">
+            <h3>Dim the lights</h3>
+            <p>Reduce brightness after sunset. Warm lamps protect your melatonin rhythm.</p>
+          </div>
+          <div class="tip">
+            <h3>Guard your wind‑down</h3>
+            <p>Reserve the last 30 minutes for calm: reading, stretching, or journaling.</p>
+          </div>
+          <div class="tip">
+            <h3>Consistent cues</h3>
+            <p>Sleep and wake at similar times—even on weekends—to anchor your clock.</p>
+          </div>
+          <div class="tip">
+            <h3>Quiet comfort</h3>
+            <p>Soften noise with curtains or a fan. Comfort reduces micro‑arousals.</p>
+          </div>
+          <div class="tip">
+            <h3>Light mornings</h3>
+            <p>Get outside early. Natural light sets the stage for deeper sleep at night.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Sleep Well Hoomans!!! -Valerie</div>
+  </footer>
+
+  <script>
+    // Carousel logic
+    (function() {
+      const track = document.getElementById('carousel-track');
+      const slides = Array.from(track.children);
+      const prev = document.getElementById('prev');
+      const next = document.getElementById('next');
+      const dotsWrap = document.getElementById('dots');
+      const total = slides.length;
+      let index = 0;
+      let timerId = null;
+      const AUTOPLAY_MS = 5000;
+
+      // Create dots
+      slides.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.className = 'dot';
+        b.type = 'button';
+        b.setAttribute('aria-label', `Go to slide ${i + 1}`);
+        b.addEventListener('click', () => go(i));
+        dotsWrap.appendChild(b);
+      });
+
+      function updateDots() {
+        [...dotsWrap.children].forEach((d, i) => d.setAttribute('aria-current', i === index));
+      }
+
+      function go(newIndex) {
+        index = (newIndex + total) % total;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        updateDots();
+      }
+
+      function nextSlide() { go(index + 1); }
+      function prevSlide() { go(index - 1); }
+
+      function startAuto() {
+        stopAuto();
+        timerId = setInterval(nextSlide, AUTOPLAY_MS);
+      }
+      function stopAuto() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+      next.addEventListener('click', nextSlide);
+      prev.addEventListener('click', prevSlide);
+
+      // Keyboard navigation
+      track.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+      });
+
+      // Pause on hover
+      const carousel = track.parentElement;
+      carousel.addEventListener('mouseenter', stopAuto);
+      carousel.addEventListener('mouseleave', startAuto);
+
+      // Touch swipe
+      let startX = 0, dx = 0, touching = false;
+      carousel.addEventListener('touchstart', (e) => { touching = true; startX = e.touches[0].clientX; stopAuto(); }, {passive: true});
+      carousel.addEventListener('touchmove', (e) => { if (!touching) return; dx = e.touches[0].clientX - startX; }, {passive: true});
+      carousel.addEventListener('touchend', () => {
+        if (!touching) return; touching = false;
+        if (Math.abs(dx) > 40) { dx > 0 ? prevSlide() : nextSlide(); }
+        dx = 0; startAuto();
+      });
+
+      // Visibility
+      document.addEventListener('visibilitychange', () => document.hidden ? stopAuto() : startAuto());
+
+      // Init
+      go(0); startAuto();
+
+      // Footer year
+      const y = document.getElementById('year');
+      if (y) y.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
